@@ -1,28 +1,25 @@
-# JEJBOT AI Networking Practice Lab
+# JEJBOT AI Networking Lab
 
-Interactive single-page lab for learning **BeyondBand** fabric diagnostics and **JEJLink** scale-up concepts.
+Interactive single-page lab for **BeyondBand** fabric diagnostics and **JEJLink** scale-up concepts.
 
-## Live lab
+## Open the lab
 
-Once GitHub Pages is enabled:
+- **Repo file:** [index.html](https://github.com/NiallSeletzky/jejbot-networking-lab/blob/main/index.html) (download or open raw)
+- **GitHub Pages** (if enabled): https://niallseletzky.github.io/jejbot-networking-lab/
 
-**https://niallseletzky.github.io/jejbot-networking-lab/**
+### Enable Pages (optional, one-time)
 
-### Enable GitHub Pages (one-time)
+1. Repo → **Settings** → **Pages**
+2. Source: **Deploy from a branch**
+3. Branch: `main` · Folder: `/ (root)`
+4. Save
 
-1. Open the repo → **Settings** → **Pages**
-2. Under *Source*, choose **Deploy from a branch**
-3. Branch: `main` / folder: `/ (root)`
-4. Save — the site is usually live within a minute
+## What's included
 
-You can also open `index.html` directly from the repo file view, or download it and open locally in any browser.
-
-## What is included
-
-- Interactive topology (click nodes, break/heal links, rail view)
-- Simulated terminal (`ibstat`, `show switch spine1`, `ibdiagnet`, `ibroute`, …)
-- JEJLink / scale-up lab
-- Concepts, scenarios, exercises, quiz
-- Cheat sheets
+- Interactive topology (click nodes, break/heal links)
+- Simulated terminal (`ibstat`, `show switch spine1`, `ibdiagnet`, …)
+- Working fault scenarios (auto-jump to Topology + status banner)
+- JEJLink / scale-up section
+- Concepts, 10 exercises, quiz, cheat sheets
 
 Built as a personal practice aid. Not affiliated with any vendor.
