@@ -1,1 +1,277 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEJBOT AI Networking Practice Lab</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#1a1a1a;--border:#2c2c2c;--green:#76b900;--green-dim:#4a7a00;--text:#e6e6e6;--muted:#8a8a8a;--accent:#00d4aa;--danger:#ff5555;--warn:#ffaa00;--info:#5eb3f6;--code-bg:#0b0b0b;--purple:#c77dff}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+header{background:linear-gradient(90deg,#0a0a0a,#14220a 55%,#0a0a0a);border-bottom:2px solid var(--green);padding:.7rem 1.4rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;gap:1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.12rem}.logo span.nv{color:var(--green)}
+.badge{background:var(--green);color:#000;font-size:.68rem;padding:.18rem .55rem;border-radius:4px;font-weight:700}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}nav button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.38rem .75rem;border-radius:6px;cursor:pointer;font-size:.82rem}nav button:hover,nav button.active{background:var(--green-dim);border-color:var(--green);color:#fff}
+main{max-width:1480px;margin:0 auto;padding:1.1rem 1.25rem 2.5rem}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.35rem;margin-bottom:1.15rem}
+h2{font-size:1.32rem;border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.9rem;color:#fff}h3{font-size:1.08rem;color:var(--green);margin-top:1.1rem}
+.muted{color:var(--muted);font-size:.9rem}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}@media(max-width:980px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.topo-wrap{background:var(--code-bg);border-radius:8px;padding:1rem;overflow-x:auto}.topo-controls{display:flex;gap:.6rem;margin-bottom:.8rem;flex-wrap:wrap;align-items:center}
+svg text{font-family:monospace;font-size:11px;fill:#ccc}
+.node-host{fill:#143314;stroke:var(--green);stroke-width:2;cursor:pointer}.node-switch{fill:#142434;stroke:#4a9eff;stroke-width:2;cursor:pointer}.node-spine{fill:#241434;stroke:var(--purple);stroke-width:2;cursor:pointer}
+.link{stroke:#444;stroke-width:2.2}.link.active{stroke:var(--green)}.link.warn{stroke:var(--warn);stroke-width:2.5}.link.down{stroke:var(--danger);stroke-dasharray:5 4}
+.terminal{background:#0a0a0a;border:1px solid #333;border-radius:8px;font-family:Consolas,monospace;font-size:.84rem;height:420px;display:flex;flex-direction:column}
+.term-header{background:#161616;padding:.4rem .75rem;border-bottom:1px solid #333;display:flex;gap:.4rem;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%}.dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+.term-body{flex:1;overflow-y:auto;padding:.7rem .85rem;color:#c8c8c8}.term-line{margin-bottom:.12rem;white-space:pre-wrap;word-break:break-all}.term-prompt{color:var(--green)}
+.term-input{flex:1;background:transparent;border:none;color:#fff;font-family:inherit;font-size:inherit;outline:none}
+.card{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:1rem}.card h4{color:var(--accent);margin-bottom:.4rem}
+.btn{background:var(--green);color:#000;border:none;padding:.48rem .95rem;border-radius:6px;font-weight:600;cursor:pointer;font-size:.84rem}.btn:hover{background:#8fd100}
+.btn-outline{background:transparent;border:1px solid var(--green);color:var(--green)}.btn-sm{padding:.28rem .65rem;font-size:.78rem}.btn-warn{background:var(--warn);color:#000}.btn-danger{background:var(--danger);color:#fff}
+.exercise{border-left:3px solid var(--green);padding:.7rem 0 .7rem 1rem;margin:.7rem 0}.exercise.done{border-color:#27c93f;opacity:.82}
+table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{border:1px solid var(--border);padding:.42rem .6rem;text-align:left}th{background:#181818;color:var(--green)}
+code{background:#1a1a1a;padding:.1rem .35rem;border-radius:3px;font-family:monospace;color:#a8e6a0}
+.section{display:none}.section.active{display:block}.help-cmd{color:#7ec8e3}.success{color:#27c93f}.error{color:var(--danger)}.info{color:var(--info)}.warn{color:var(--warn)}
+.footer-note{text-align:center;color:var(--muted);font-size:.78rem;margin-top:1.8rem;padding:1rem;border-top:1px solid var(--border)}
+.status-bar{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}.stat{background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:.45rem .85rem;font-size:.84rem}.stat strong{color:var(--green)}
+#nodeDetail{background:var(--panel2);border:1px solid var(--green);border-radius:8px;padding:.9rem 1.1rem;margin-top:.9rem;display:none}
+.quiz-q{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1rem}.quiz-opts label{display:block;padding:.45rem .7rem;margin:.3rem 0;border-radius:5px;cursor:pointer}.quiz-feedback{margin-top:.6rem;font-weight:600;display:none}
+.scenario-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+.callout{background:rgba(118,185,0,.08);border-left:3px solid var(--green);padding:.7rem 1rem;margin:.9rem 0;border-radius:0 6px 6px 0}.callout.warn{background:rgba(255,170,0,.08);border-left-color:var(--warn)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="nv">JEJBOT</span> AI Networking Lab <span class="badge">FIXED</span></div>
+  <nav id="nav">
+    <button data-section="dash" class="active">Dashboard</button>
+    <button data-section="topo">Topology</button>
+    <button data-section="term">Terminal Lab</button>
+    <button data-section="scenarios">Scenarios</button>
+    <button data-section="exercises">Exercises</button>
+    <button data-section="quiz">Quiz</button>
+    <button data-section="cheats">Cheat Sheets</button>
+  </nav>
+</header>
+<main>
+<section id="dash" class="section active">
+  <div class="panel">
+    <h2>JEJBOT AI Networking Practice Lab</h2>
+    <p>Interactive lab for <strong>BeyondBand</strong> diagnostics and <strong>JEJLink</strong> scale-up concepts.</p>
+    <div class="status-bar" style="margin-top:1rem">
+      <div class="stat">Active Links: <strong id="statLinks">6 / 6</strong></div>
+      <div class="stat">Subnet Manager: <strong class="success" id="statSM">Master</strong></div>
+      <div class="stat">Exercises: <strong id="statEx">0 / 5</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="topo" class="section">
+  <div class="panel">
+    <h2>Topology</h2>
+    <div class="topo-controls">
+      <button class="btn btn-sm btn-warn" onclick="breakRandomLink()">Break Random Link</button>
+      <button class="btn btn-sm btn-outline" onclick="healAllLinks()">Heal All Links</button>
+    </div>
+    <div class="topo-wrap">
+      <svg width="920" height="440" viewBox="0 0 920 440">
+        <rect class="node-spine" x="390" y="28" width="140" height="52" rx="7" data-id="spine1"/>
+        <text x="460" y="58" text-anchor="middle" fill="#e0c0ff">Spine SW1</text>
+        <rect class="node-switch" x="155" y="165" width="130" height="50" rx="6" data-id="leaf1"/>
+        <text x="220" y="195" text-anchor="middle">Leaf SW1</text>
+        <rect class="node-switch" x="635" y="165" width="130" height="50" rx="6" data-id="leaf2"/>
+        <text x="700" y="195" text-anchor="middle">Leaf SW2</text>
+        <rect class="node-host" x="55" y="325" width="110" height="48" rx="5" data-id="host1"/>
+        <text x="110" y="353" text-anchor="middle">gpu-node-01</text>
+        <rect class="node-host" x="200" y="325" width="110" height="48" rx="5" data-id="host2"/>
+        <text x="255" y="353" text-anchor="middle">gpu-node-02</text>
+        <rect class="node-host" x="610" y="325" width="110" height="48" rx="5" data-id="host3"/>
+        <text x="665" y="353" text-anchor="middle">gpu-node-03</text>
+        <rect class="node-host" x="755" y="325" width="110" height="48" rx="5" data-id="host4"/>
+        <text x="810" y="353" text-anchor="middle">gpu-node-04</text>
+        <line class="link active" id="l-sp-l1" x1="430" y1="80" x2="220" y2="165"/>
+        <line class="link active" id="l-sp-l2" x1="490" y1="80" x2="700" y2="165"/>
+        <line class="link active" id="l-l1-h1" x1="185" y1="215" x2="110" y2="325"/>
+        <line class="link active" id="l-l1-h2" x1="240" y1="215" x2="255" y2="325"/>
+        <line class="link active" id="l-l2-h3" x1="675" y1="215" x2="665" y2="325"/>
+        <line class="link active" id="l-l2-h4" x1="725" y1="215" x2="810" y2="325"/>
+      </svg>
+    </div>
+    <div id="nodeDetail"><h4 id="ndTitle">Node</h4><div id="ndBody" class="muted"></div></div>
+  </div>
+</section>
+
+<section id="term" class="section">
+  <div class="panel">
+    <h2>Terminal Lab</h2>
+    <div class="terminal">
+      <div class="term-header"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span style="margin-left:.55rem;color:#888;font-size:.8rem">root@gpu-node-01</span></div>
+      <div class="term-body" id="termBody">
+        <div class="term-line"><span class="info">JEJBOT lab terminal — type help</span></div>
+      </div>
+      <div style="padding:.45rem .7rem;border-top:1px solid #333;display:flex;gap:.35rem;align-items:center">
+        <span class="term-prompt">root@gpu-node-01:~#</span>
+        <input type="text" class="term-input" id="termInput" autocomplete="off" spellcheck="false" placeholder="ibstat">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scenarios" class="section">
+  <div class="panel">
+    <h2>Break &amp; Fix Scenarios</h2>
+    <div class="scenario-btns">
+      <button class="btn btn-warn" onclick="runScenario('linkdown')">A: Single Link Down</button>
+      <button class="btn btn-warn" onclick="runScenario('leafdown')">B: Leaf Degraded</button>
+      <button class="btn btn-danger" onclick="runScenario('smfail')">C: SM Not Master</button>
+      <button class="btn btn-outline" onclick="runScenario('healthy')">Reset Healthy</button>
+    </div>
+    <div id="scenarioStatus" class="callout" style="display:none;margin-top:1rem"></div>
+    <p class="muted" style="margin-top:.8rem">Applying a fault jumps to Topology (red/orange links). Then use Terminal: <code>ibdiagnet</code>, <code>ibqueryerrors</code>, <code>sminfo</code>.</p>
+  </div>
+</section>
+
+<section id="exercises" class="section">
+  <div class="panel">
+    <h2>Exercises <span id="exProgress">(0 / 5)</span></h2>
+    <div class="exercise" id="ex1"><label><input type="checkbox" class="check" onchange="toggleEx(this)"> 1 – Run <code>ibstat</code></label></div>
+    <div class="exercise" id="ex2"><label><input type="checkbox" class="check" onchange="toggleEx(this)"> 2 – Run <code>show switch spine1</code></label></div>
+    <div class="exercise" id="ex3"><label><input type="checkbox" class="check" onchange="toggleEx(this)"> 3 – Run <code>ibdiagnet</code></label></div>
+    <div class="exercise" id="ex4"><label><input type="checkbox" class="check" onchange="toggleEx(this)"> 4 – Apply Scenario A, then re-run <code>ibdiagnet</code></label></div>
+    <div class="exercise" id="ex5"><label><input type="checkbox" class="check" onchange="toggleEx(this)"> 5 – Apply Scenario C, run <code>sminfo</code></label></div>
+  </div>
+</section>
+
+<section id="quiz" class="section">
+  <div class="panel">
+    <h2>Quiz <span id="quizScoreLabel" class="muted"></span></h2>
+    <div class="quiz-q" data-ans="b">
+      <p><strong>1.</strong> What assigns LIDs in BeyondBand?</p>
+      <div class="quiz-opts">
+        <label><input type="radio" name="q1" value="a"> HCA firmware</label>
+        <label><input type="radio" name="q1" value="b"> Subnet Manager</label>
+        <label><input type="radio" name="q1" value="c"> UFM only</label>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+    <button class="btn" onclick="checkQuiz()">Check</button>
+  </div>
+</section>
+
+<section id="cheats" class="section">
+  <div class="panel">
+    <h2>Cheat Sheet</h2>
+    <table>
+      <tr><th>Command</th><th>Purpose</th></tr>
+      <tr><td><code>ibstat</code></td><td>Local HCA</td></tr>
+      <tr><td><code>show switch spine1</code></td><td>Full switch config</td></tr>
+      <tr><td><code>ibdiagnet</code></td><td>Fabric health</td></tr>
+      <tr><td><code>sminfo</code></td><td>Subnet Manager</td></tr>
+      <tr><td><code>ibqueryerrors</code></td><td>Error counters</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="footer-note">JEJBOT practice lab · Scenarios fixed</div>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.section).classList.add('active');
+    if(btn.dataset.section==='term') setTimeout(()=>termInput.focus(),80);
+  });
+});
+const fabric={links:{'l-sp-l1':'active','l-sp-l2':'active','l-l1-h1':'active','l-l1-h2':'active','l-l2-h3':'active','l-l2-h4':'active'},smMaster:true};
+function updateLinkVisuals(){
+  Object.entries(fabric.links).forEach(([id,state])=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.classList.remove('active','warn','down');
+    el.classList.add(state==='active'?'active':state==='warn'?'warn':'down');
+  });
+  const active=Object.values(fabric.links).filter(s=>s==='active').length;
+  document.getElementById('statLinks').textContent=active+' / '+Object.keys(fabric.links).length;
+  document.getElementById('statSM').textContent=fabric.smMaster?'Master':'Not Master';
+  document.getElementById('statSM').className=fabric.smMaster?'success':'error';
+}
+function breakRandomLink(){
+  const keys=Object.keys(fabric.links).filter(k=>fabric.links[k]==='active');
+  if(!keys.length) return;
+  const k=keys[Math.floor(Math.random()*keys.length)];
+  fabric.links[k]='down'; updateLinkVisuals();
+  appendLine('<span class="warn">[Topology] Link '+k+' DOWN</span>');
+}
+function healAllLinks(){
+  Object.keys(fabric.links).forEach(k=>fabric.links[k]='active');
+  fabric.smMaster=true; updateLinkVisuals();
+  appendLine('<span class="success">[Topology] All links healed · SM Master</span>');
+}
+function runScenario(name){
+  Object.keys(fabric.links).forEach(k=>fabric.links[k]='active');
+  fabric.smMaster=true;
+  let msg='', cls='success';
+  if(name==='linkdown'){ fabric.links['l-l1-h2']='down'; msg='Scenario A: Leaf SW1 ↔ gpu-node-02 DOWN. See red link on Topology, then run ibdiagnet.'; cls='warn'; }
+  else if(name==='leafdown'){ fabric.links['l-sp-l1']='warn'; fabric.links['l-l1-h1']='warn'; fabric.links['l-l1-h2']='down'; msg='Scenario B: Leaf SW1 degraded. Check Topology + ibdiagnet.'; cls='warn'; }
+  else if(name==='smfail'){ fabric.smMaster=false; msg='Scenario C: SM is NOT Master. Run sminfo and ibdiagnet.'; cls='error'; }
+  else { msg='Fabric reset to healthy.'; }
+  updateLinkVisuals();
+  appendLine('<span class="'+cls+'">[Scenario] '+msg+'</span>');
+  const box=document.getElementById('scenarioStatus');
+  if(box){ box.style.display='block'; box.className='callout'+(cls==='success'?'':' warn'); box.innerHTML='<strong>Status:</strong> '+msg; }
+  if(name!=='healthy'){
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    const topoBtn=document.querySelector('button[data-section="topo"]');
+    if(topoBtn) topoBtn.classList.add('active');
+    const topoSec=document.getElementById('topo');
+    if(topoSec) topoSec.classList.add('active');
+  }
+}
+const termInput=document.getElementById('termInput');
+let history=[], histIdx=-1;
+function appendLine(html){
+  const body=document.getElementById('termBody');
+  if(!body) return;
+  const div=document.createElement('div');
+  div.className='term-line'; div.innerHTML=html;
+  body.appendChild(div); body.scrollTop=body.scrollHeight;
+}
+function countDownLinks(){ return Object.values(fabric.links).filter(s=>s!=='active').length; }
+const switchConfigs={spine1:'Switch Config – Spine SW1\nGUID 0x0002c90300f00101  LID 1  Ports 36  SM MASTER',leaf1:'Switch Config – Leaf SW1\nGUID 0x0002c90300f00202  LID 2\nDownlinks: gpu-node-01, gpu-node-02',leaf2:'Switch Config – Leaf SW2\nGUID 0x0002c90300f00303  LID 3\nDownlinks: gpu-node-03, gpu-node-04'};
+const baseResponses={help:'help clear ibstat ibstatus ibhosts ibswitches ibdiagnet sminfo ibqueryerrors\nshow switch spine1|leaf1|leaf2',hostname:'gpu-node-01',ibstat:"CA 'mlx5_0'\n  State: Active\n  Physical state: LinkUp\n  Rate: 400\n  Base lid: 4\n  SM lid: 1",ibstatus:'mlx5_0 port 1: ACTIVE LinkUp 400 Gb/sec',ibhosts:'gpu-node-01..04',ibswitches:'Spine SW1, Leaf SW1, Leaf SW2',sminfo:'sminfo: sm lid 1 state 3 SMINFO_MASTER'};
+function getIbdiagnet(){
+  const down=countDownLinks();
+  if(!fabric.smMaster) return '-E- No master SM\n-E- ibdiagnet errors';
+  if(down===0) return '-I- Discovery OK\n-I- SM MASTER\n-I- All links Active\n-I- 0 errors';
+  return '-I- Discovery OK\n-W- '+down+' link(s) not Active\n-W- Check Topology';
+}
+function runCommand(raw){
+  const cmd=raw.trim().toLowerCase();
+  if(!cmd) return;
+  appendLine('<span class="term-prompt">root@gpu-node-01:~#</span> '+raw);
+  if(cmd==='clear'){ document.getElementById('termBody').innerHTML=''; return; }
+  let out=null;
+  if(cmd.startsWith('show switch')){
+    const name=cmd.replace('show switch','').trim()||'';
+    out=switchConfigs[name]||'Try: show switch spine1 | leaf1 | leaf2';
+  } else if(cmd==='ibdiagnet') out=getIbdiagnet();
+  else if(cmd==='ibqueryerrors') out=countDownLinks()===0?'-I- No errors':'-W- Errors on degraded links';
+  else if(cmd==='sminfo'&&!fabric.smMaster) out='sminfo: state 1 SMINFO_DISCOVERING (not MASTER)';
+  else out=baseResponses[cmd]||baseResponses[cmd.split(/\s+/)[0]];
+  if(out) out.split('\n').forEach(l=>appendLine(l));
+  else appendLine('<span class="error">Unknown. Type help</span>');
+  appendLine('');
+}
+termInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ const v=termInput.value; if(v.trim()){history.push(v);histIdx=history.length;} runCommand(v); termInput.value=''; }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); if(histIdx>0){histIdx--; termInput.value=history[histIdx]||'';} }
+  else if(e.key==='ArrowDown'){ e.preventDefault(); if(histIdx<history.length-1){histIdx++; termInput.value=history[histIdx]||'';} else {histIdx=history.length; termInput.value='';} }
+});
+function toggleEx(cb){ const ex=cb.closest('.exercise'); if(cb.checked) ex.classList.add('done'); else ex.classList.remove('done'); updateExCount(); }
+function updateExCount(){ const t=document.querySelectorAll('.exercise').length, d=document.querySelectorAll('.exercise.done').length; document.getElementById('exProgress').textContent='('+d+' / '+t+')'; document.getElementById('statEx').textContent=d+' / '+t; }
+function checkQuiz(){ let c=0; document.querySelectorAll('.quiz-q').forEach((q,i)=>{ const ans=q.dataset.ans, sel=q.querySelector('input[name=q'+(i+1)+']:checked'), fb=q.querySelector('.quiz-feedback'); fb.style.display='block'; if(sel&&sel.value===ans){ fb.innerHTML='<span class="success">Correct</span>'; c++; } else fb.innerHTML='<span class="error">Incorrect</span>'; }); document.getElementById('quizScoreLabel').textContent='· '+c+' / '+document.querySelectorAll('.quiz-q').length; }
+updateLinkVisuals();
+</script>
+</body>
+</html>
